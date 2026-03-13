@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Marchand AI — Global Intelligence. Creative Language.</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy:       #0D2144;
+    --navy-mid:   #1a3260;
+    --teal:       #1A9BA1;
+    --teal-light: #2bbcc3;
+    --gold:       #C9A84C;
+    --gold-light: #dfc070;
+    --cream:      #F7F4EE;
+    --white:      #ffffff;
+    --gray:       #4A5568;
+    --gray-light: #8896a8;
+    --bg:         #060f1e;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── STARFIELD BG ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 20% 10%, rgba(26,155,161,0.10) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 80%, rgba(13,33,68,0.6) 0%, transparent 60%),
+      radial-gradient(ellipse 100% 60% at 50% 50%, rgba(6,15,30,0.95) 0%, transparent 100%);
+    pointer-events: none; z-index: 0;
+  }
+
+  /* ── NOISE GRAIN ── */
+  body::after {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 1; opacity: 0.4;
+  }
+
+  .page { position: relative; z-index: 2; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(6,15,30,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    z-index: 100;
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 600; letter-spacing: 0.04em;
+    color: var(--white);
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2.5rem; }
+  .nav-links a {
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--gray-light);
+    text-decoration: none; transition: color 0.25s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 8rem 2rem 4rem;
+    position: relative;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--teal); margin-bottom: 1.4rem;
+    opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 300; line-height: 1.1;
+    color: var(--white); margin-bottom: 0.3rem;
+    opacity: 0; animation: fadeUp 0.9s 0.35s forwards;
+  }
+  .hero h1 em {
+    font-style: italic; color: var(--gold);
+  }
+
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    font-weight: 300; font-style: italic;
+    color: var(--gray-light); margin-bottom: 2.5rem;
+    opacity: 0; animation: fadeUp 0.9s 0.5s forwards;
+  }
+
+  .hero-triad {
+    display: flex; gap: 0; margin-bottom: 3rem;
+    opacity: 0; animation: fadeUp 0.9s 0.65s forwards;
+  }
+  .triad-item {
+    padding: 0.55rem 1.4rem;
+    border: 1px solid rgba(201,168,76,0.35);
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--gold);
+    transition: background 0.25s;
+  }
+  .triad-item:first-child { border-radius: 3px 0 0 3px; }
+  .triad-item:last-child  { border-radius: 0 3px 3px 0; }
+  .triad-item:hover { background: rgba(201,168,76,0.1); }
+
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+    opacity: 0; animation: fadeUp 0.9s 0.8s forwards;
+  }
+  .btn-primary {
+    padding: 0.85rem 2rem;
+    background: var(--gold); color: var(--navy);
+    font-weight: 600; font-size: 0.82rem; letter-spacing: 0.08em;
+    text-transform: uppercase; text-decoration: none;
+    border-radius: 3px; transition: background 0.25s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline {
+    padding: 0.85rem 2rem;
+    border: 1px solid rgba(26,155,161,0.6); color: var(--teal);
+    font-weight: 500; font-size: 0.82rem; letter-spacing: 0.08em;
+    text-transform: uppercase; text-decoration: none;
+    border-radius: 3px; transition: all 0.25s;
+  }
+  .btn-outline:hover { background: rgba(26,155,161,0.1); transform: translateY(-2px); }
+
+  .scroll-hint {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    opacity: 0; animation: fadeUp 1s 1.4s forwards;
+  }
+  .scroll-hint span {
+    font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gray-light);
+  }
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s 1.8s infinite;
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 6rem 2rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--teal); margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 300; line-height: 1.2;
+    color: var(--white); margin-bottom: 1.2rem;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+  .section-desc {
+    font-size: 0.95rem; line-height: 1.75; color: var(--gray-light);
+    max-width: 600px;
+  }
+
+  /* ── DIVIDER ── */
+  .gold-rule {
+    width: 60px; height: 2px;
+    background: linear-gradient(to right, var(--gold), transparent);
+    margin: 1.5rem 0;
+  }
+
+  /* ── SERVICES ── */
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5px;
+    margin-top: 3.5rem;
+    border: 1.5px solid rgba(201,168,76,0.15);
+    border-radius: 6px; overflow: hidden;
+  }
+  .service-card {
+    background: rgba(13,33,68,0.4);
+    padding: 2.2rem 1.8rem;
+    border-right: 1.5px solid rgba(201,168,76,0.12);
+    transition: background 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .service-card:last-child { border-right: none; }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, var(--teal), var(--gold));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .service-card:hover { background: rgba(26,155,161,0.08); }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.15em;
+    color: var(--gold); opacity: 0.6; margin-bottom: 1rem;
+  }
+  .service-icon { font-size: 1.6rem; margin-bottom: 0.8rem; }
+  .service-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem; font-weight: 600;
+    color: var(--white); margin-bottom: 0.7rem; line-height: 1.3;
+  }
+  .service-desc {
+    font-size: 0.83rem; line-height: 1.7; color: var(--gray-light);
+  }
+  .service-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.2rem; }
+  .tag {
+    font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    border: 1px solid rgba(26,155,161,0.35); color: var(--teal);
+    border-radius: 2px;
+  }
+
+  /* ── WORKFLOW SECTION ── */
+  .workflow-section {
+    background: rgba(13,33,68,0.3);
+    border-top: 1px solid rgba(201,168,76,0.1);
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+  .workflow-header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; margin-bottom: 3.5rem; }
+  .workflow-disclaimer {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.1em;
+    color: rgba(201,168,76,0.5);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 0.4rem 0.8rem; border-radius: 2px;
+  }
+
+  /* Pipeline */
+  .pipeline {
+    position: relative;
+    display: flex; flex-direction: column; gap: 0;
+  }
+
+  .pipeline-row {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 0;
+    position: relative;
+  }
+
+  .phase-label {
+    padding: 1.8rem 1.5rem 1.8rem 0;
+    display: flex; flex-direction: column;
+    align-items: flex-end; justify-content: center;
+    border-right: 2px solid rgba(201,168,76,0.25);
+    position: relative;
+  }
+  .phase-label::after {
+    content: '';
+    position: absolute; right: -6px; top: 50%; transform: translateY(-50%);
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--gold); border: 2px solid var(--bg);
+    box-shadow: 0 0 8px var(--gold);
+  }
+  .phase-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem; letter-spacing: 0.15em;
+    color: var(--gold); opacity: 0.6; margin-bottom: 0.3rem;
+  }
+  .phase-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; font-weight: 600; color: var(--white);
+    text-align: right; line-height: 1.3;
+  }
+
+  .phase-content {
+    padding: 1.4rem 0 1.4rem 2rem;
+  }
+
+  .phase-cards {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+
+  .phase-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+    padding: 1rem 1.2rem;
+    min-width: 160px; flex: 1;
+    transition: border-color 0.3s, background 0.3s;
+    cursor: default;
+  }
+  .phase-card:hover {
+    border-color: rgba(26,155,161,0.4);
+    background: rgba(26,155,161,0.06);
+  }
+  .phase-card-icon { font-size: 1rem; margin-bottom: 0.4rem; }
+  .phase-card-title {
+    font-size: 0.78rem; font-weight: 600;
+    color: var(--white); margin-bottom: 0.3rem;
+    letter-spacing: 0.02em;
+  }
+  .phase-card-detail {
+    font-size: 0.72rem; line-height: 1.55; color: var(--gray-light);
+  }
+
+  .phase-arrow {
+    grid-column: 1 / -1;
+    display: flex; justify-content: center; align-items: center;
+    padding: 0.2rem 0;
+    position: relative;
+  }
+  .phase-arrow::before {
+    content: '';
+    position: absolute; left: 199px; top: 50%;
+    width: 1px; height: 100%;
+    background: rgba(201,168,76,0.25);
+    transform: translateY(-50%);
+  }
+  .arrow-icon {
+    width: 26px; height: 26px;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; color: var(--gold);
+    margin-left: 200px;
+  }
+
+  /* outcome box */
+  .outcome-box {
+    margin-top: 3rem;
+    background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(26,155,161,0.08));
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 6px;
+    padding: 1.8rem 2rem;
+    display: flex; gap: 2rem; flex-wrap: wrap; align-items: center;
+  }
+  .outcome-left { flex: 1; min-width: 200px; }
+  .outcome-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.18em;
+    color: var(--gold); margin-bottom: 0.5rem;
+  }
+  .outcome-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 600; color: var(--white);
+  }
+  .outcome-metrics {
+    display: flex; gap: 2rem; flex-wrap: wrap;
+  }
+  .metric { text-align: center; }
+  .metric-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem; font-weight: 300; color: var(--gold);
+    line-height: 1;
+  }
+  .metric-label {
+    font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--gray-light); margin-top: 0.3rem;
+  }
+
+  /* ── CREDENTIALS ── */
+  .cred-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .cred-card {
+    padding: 1.6rem;
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 4px;
+    background: rgba(13,33,68,0.3);
+    transition: border-color 0.3s;
+  }
+  .cred-card:hover { border-color: rgba(201,168,76,0.3); }
+  .cred-org {
+    font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--teal); margin-bottom: 0.5rem;
+  }
+  .cred-role {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem; font-weight: 600; color: var(--white);
+    line-height: 1.3;
+  }
+
+  /* ── CONTACT ── */
+  .contact-section { text-align: center; }
+  .contact-card {
+    display: inline-block;
+    background: rgba(13,33,68,0.5);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 8px;
+    padding: 3rem 4rem;
+    margin-top: 2.5rem;
+  }
+  .contact-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-style: italic;
+    color: var(--gray-light); margin-bottom: 2rem;
+  }
+  .contact-links { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid rgba(201,168,76,0.15);
+    padding: 2rem; text-align: center;
+  }
+  .footer-text {
+    font-size: 0.75rem; color: rgba(255,255,255,0.25); letter-spacing: 0.06em;
+  }
+  .footer-text span { color: var(--gold); opacity: 0.6; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50%       { opacity: 1;   transform: scaleY(1.1); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .services-grid { grid-template-columns: 1fr; }
+    .pipeline-row { grid-template-columns: 120px 1fr; }
+    .phase-arrow::before { left: 119px; }
+    .arrow-icon { margin-left: 120px; }
+    .contact-card { padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Marchand<span>AI</span></div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#workflow">Methodology</a>
+    <a href="#credentials">Background</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Boutique AI Consulting · Bilingual · Human-Centered</div>
+  <h1>Where AI Precision<br>Meets <em>Human Resonance</em></h1>
+  <p class="hero-sub">Global Intelligence. Creative Language.</p>
+  <div class="hero-triad">
+    <div class="triad-item">Code</div>
+    <div class="triad-item">Culture</div>
+    <div class="triad-item">Creativity</div>
+  </div>
+  <div class="hero-cta">
+    <a href="#contact" class="btn-primary">Book a Discovery Call</a>
+    <a href="#workflow" class="btn-outline">See the Methodology</a>
+  </div>
+  <div class="scroll-hint">
+    <span>Explore</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">What We Do</div>
+      <h2 class="section-title">Three Pillars of<br><em>Specialized Practice</em></h2>
+      <div class="gold-rule"></div>
+      <p class="section-desc">Marchand AI operates where most consultancies stop — at the intersection of enterprise AI architecture, linguistic science, and narrative craft.</p>
+    </div>
+    <div class="services-grid reveal">
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <div class="service-icon">🌐</div>
+        <div class="service-title">Bilingual LLM Quality Assurance</div>
+        <div class="service-desc">Deep evaluation of AI outputs in English and Spanish — assessing not just accuracy, but cultural resonance, tonal fidelity, and dialect precision across all markets.</div>
+        <div class="service-tags">
+          <span class="tag">EN / ES Evaluation</span>
+          <span class="tag">Cultural QA</span>
+          <span class="tag">SxS Analysis</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <div class="service-icon">⚙️</div>
+        <div class="service-title">Prompt Architecture & Engineering</div>
+        <div class="service-desc">Design and stress-test prompt systems built for enterprise scale, safety, and consistency — from instruction tuning frameworks to Human-in-the-Loop QC pipelines.</div>
+        <div class="service-tags">
+          <span class="tag">HITL Pipelines</span>
+          <span class="tag">Instruction Tuning</span>
+          <span class="tag">Safety Protocols</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <div class="service-icon">✍️</div>
+        <div class="service-title">AI-Augmented Creative Production</div>
+        <div class="service-desc">Narrative intelligence applied to AI content workflows. Script, transcreation, and voice AI — built by an 11x award-winning storyteller, optimized by an AI systems architect.</div>
+        <div class="service-tags">
+          <span class="tag">Voice AI</span>
+          <span class="tag">Transcreation</span>
+          <span class="tag">Content Strategy</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKFLOW -->
+<section id="workflow" class="workflow-section">
+  <div class="container">
+    <div class="workflow-header reveal">
+      <div>
+        <div class="section-label">Methodology</div>
+        <h2 class="section-title">Human-in-the-Loop<br><em>QC Pipeline</em></h2>
+        <div class="gold-rule"></div>
+        <p class="section-desc">A rigorous, repeatable framework for ensuring AI outputs meet the highest standards of accuracy, cultural resonance, and enterprise-grade reliability.</p>
+      </div>
+      <div class="workflow-disclaimer">⚠ Illustrative framework — client details anonymized</div>
+    </div>
+
+    <div class="pipeline reveal">
+
+      <!-- PHASE 1 -->
+      <div class="pipeline-row">
+        <div class="phase-label">
+          <div class="phase-num">PHASE 01</div>
+          <div class="phase-name">Intake &amp;<br>Scoping</div>
+        </div>
+        <div class="phase-content">
+          <div class="phase-cards">
+            <div class="phase-card">
+              <div class="phase-card-icon">📋</div>
+              <div class="phase-card-title">Client Needs Analysis</div>
+              <div class="phase-card-detail">Define target markets, languages, tone registers, and use-case constraints</div>
+            </div>
+            <div class="phase-card">
+              <div class="phase-card-icon">🎯</div>
+              <div class="phase-card-title">Rubric Design</div>
+              <div class="phase-card-detail">Co-develop evaluation criteria: accuracy, fluency, cultural fit, safety thresholds</div>
+            </div>
+            <div class="phase-card">
+              <div class="phase-card-icon">🗂</div>
+              <div class="phase-card-title">Dataset Sampling</div>
+              <div class="phase-card-detail">Curate representative prompt-response pairs across domains and edge cases</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="phase-arrow"><div class="arrow-icon">↓</div></div>
+
+      <!-- PHASE 2 -->
+      <div class="pipeline-row">
+        <div class="phase-label">
+          <div class="phase-num">PHASE 02</div>
+          <div class="phase-name">Linguistic<br>Audit</div>
+        </div>
+        <div class="phase-content">
+          <div class="phase-cards">
+            <div class="phase-card">
+              <div class="phase-card-icon">🔍</div>
+              <div class="phase-card-title">Structural Analysis</div>
+              <div class="phase-card-detail">Syntax, grammar, register consistency reviewed at sentence and discourse level</div>
+            </div>
+            <div class="phase-card">
+              <div class="phase-card-icon">🌎</div>
+              <div class="phase-card-title">Cultural Resonance Scoring</div>
+              <div class="phase-card-detail">Bilingual native-level review: idiom fidelity, dialect appropriateness, regional nuance</div>
+            </div>
+            <div class="phase-card">
+              <div class="phase-card-icon">⚠️</div>
+              <div class="phase-card-title">Friction Point Flagging</div>
+              <div class="phase-card-detail">Identify outputs that are technically correct but culturally or tonally off-target</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="phase-arrow"><div class="arrow-icon">↓</div></div>
+
+      <!-- PHASE 3 -->
+      <div class="pipeline-row">
+        <div class="phase-label">
+          <div class="phase-num">PHASE 03</div>
+          <div class="phase-name">Human<br>Review Loop</div>
+        </div>
+        <div class="phase-content">
+          <div class="phase-cards">
+            <div class="phase-card">
+              <div class="phase-card-icon">👁</div>
+              <div class="phase-card-title">SxS Benchmarking</div>
+              <div class="phase-card-detail">Side-by-side comparison of model outputs against gold-standard references</div>
+            </div>
+            <div class="phase-card">
+              <div class="phase-card-icon">✏️</div>
+              <div class="phase-card-title">Annotated Corrections</div>
+              <div class="phase-card-detail">Expert annotators apply structured feedback tags with rationale for each flag</div>
+            </div>
+            <div class="phase-card">
+              <div class="phase-card-icon">🔁</div>
+              <div class="phase-card-title">Iteration Gate</div>
+              <div class="phase-card-detail">Outputs meeting threshold pass forward; others re-enter the audit phase</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="phase-arrow"><div class="arrow-icon">↓</div></div>
+
+      <!-- PHASE 4 -->
+      <div class="pipeline-row">
+        <div class="phase-label">
+          <div class="phase-num">PHASE 04</div>
+          <div class="phase-name">Reporting &amp;<br>Feedback</div>
+        </div>
+        <div class="phase-content">
+          <div class="phase-cards">
+            <div class="phase-card">
+              <div class="phase-card-icon">📊</div>
+              <div class="phase-card-title">Friction Point Report</div>
+              <div class="phase-card-detail">Executive-ready document: failure taxonomy, heat maps, severity rankings</div>
+            </div>
+            <div class="phase-card">
+              <div class="phase-card-icon">🛠</div>
+              <div class="phase-card-title">Engineering Handoff</div>
+              <div class="phase-card-detail">Structured prompt and data recommendations formatted for model fine-tuning</div>
+            </div>
+            <div class="phase-card">
+              <div class="phase-card-icon">📈</div>
+              <div class="phase-card-title">Performance Delta</div>
+              <div class="phase-card-detail">Baseline vs. post-intervention metrics tracked across evaluation dimensions</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="phase-arrow"><div class="arrow-icon">↓</div></div>
+
+      <!-- PHASE 5 -->
+      <div class="pipeline-row">
+        <div class="phase-label">
+          <div class="phase-num">PHASE 05</div>
+          <div class="phase-name">Model<br>Feedback Loop</div>
+        </div>
+        <div class="phase-content">
+          <div class="phase-cards">
+            <div class="phase-card">
+              <div class="phase-card-icon">🧠</div>
+              <div class="phase-card-title">RLHF Integration</div>
+              <div class="phase-card-detail">Annotated data packaged for Reinforcement Learning from Human Feedback pipelines</div>
+            </div>
+            <div class="phase-card">
+              <div class="phase-card-icon">🔄</div>
+              <div class="phase-card-title">Automated QC Triggers</div>
+              <div class="phase-card-detail">Deploy rule-based monitors to flag regressions in future model iterations</div>
+            </div>
+            <div class="phase-card">
+              <div class="phase-card-icon">✅</div>
+              <div class="phase-card-title">Validation &amp; Sign-Off</div>
+              <div class="phase-card-detail">Final human review confirms improvements meet agreed thresholds before deployment</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OUTCOME -->
+    <div class="outcome-box reveal">
+      <div class="outcome-left">
+        <div class="outcome-label">Delivered Outcome</div>
+        <div class="outcome-title">AI that sounds right —<br>technically <em style="color:var(--gold);font-style:italic;">and</em> culturally.</div>
+      </div>
+      <div class="outcome-metrics">
+        <div class="metric">
+          <div class="metric-val">60%</div>
+          <div class="metric-label">Team Capability<br>Increase (Google)</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">EN+ES</div>
+          <div class="metric-label">Native Bilingual<br>Coverage</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">5-Phase</div>
+          <div class="metric-label">Repeatable<br>Framework</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CREDENTIALS -->
+<section id="credentials">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Background</div>
+      <h2 class="section-title">Built at the<br><em>Frontier</em></h2>
+      <div class="gold-rule"></div>
+      <p class="section-desc">A decade at the intersection of enterprise AI systems and human language — across Google, Meta, and Fortune 500 NLU deployments.</p>
+    </div>
+    <div class="cred-grid reveal">
+      <div class="cred-card">
+        <div class="cred-org">Google Cloud · via Trilyon</div>
+        <div class="cred-role">Team Lead, Computational Linguistics &amp; Gemini AI Evaluation</div>
+      </div>
+      <div class="cred-card">
+        <div class="cred-org">Meta · via Tek Systems</div>
+        <div class="cred-role">Data Analyst, Prompt Generation &amp; LLaMA AI Safety</div>
+      </div>
+      <div class="cred-card">
+        <div class="cred-org">Poly-AI · PG&amp;E Customer Service Bot</div>
+        <div class="cred-role">Conversational AI Analyst — NLU &amp; Flow Optimization</div>
+      </div>
+      <div class="cred-card">
+        <div class="cred-org">Toyota · Nuance Mix</div>
+        <div class="cred-role">Voice &amp; Conversation AI Design Analyst — EN/ES</div>
+      </div>
+      <div class="cred-card">
+        <div class="cred-org">Welo Data</div>
+        <div class="cred-role">Program Manager, Strategic AI Solution Launches</div>
+      </div>
+      <div class="cred-card" style="background: rgba(201,168,76,0.06); border-color: rgba(201,168,76,0.25);">
+        <div class="cred-org" style="color:var(--gold)">Distinctions</div>
+        <div class="cred-role">11x Award-Winning Screenwriter · Title III Homeland Security / DEA Clearance · MFA Communications</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Get in Touch</div>
+      <h2 class="section-title">Ready to Build<br><em>AI That Resonates?</em></h2>
+      <div class="gold-rule" style="margin: 1.5rem auto;"></div>
+    </div>
+    <div class="contact-card reveal">
+      <p class="contact-tagline">"I evaluate whether AI sounds right —<br>not just technically, but culturally and emotionally."</p>
+      <div class="contact-links">
+        <a href="mailto:juliana@marchandai.com" class="btn-primary">juliana@marchandai.com</a>
+        <a href="https://www.linkedin.com/company/marchand-ai" target="_blank" class="btn-outline">LinkedIn Profile</a>
+      </div>
+      <p style="margin-top:1.5rem; font-size:0.75rem; color: var(--gray-light); letter-spacing:0.08em;">(619) 823-4580 · Non-competing engagements only</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-text">© 2026 <span>Marchand AI</span> · Global Intelligence. Creative Language. · All rights reserved.</p>
+</footer>
+
+</div>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
